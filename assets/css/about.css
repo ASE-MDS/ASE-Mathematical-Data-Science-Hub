@@ -2529,3 +2529,309 @@
         gap:25px;
 
     }
+
+
+/* ======================================================
+   RESOURCES - one-line intro under each tab
+====================================================== */
+
+.resource-intro {
+    max-width: 1250px;
+    margin: 0 auto 22px;
+    text-align: center;
+    color: #555;
+    font-size: 1rem;
+}
+
+
+/* ======================================================
+   NEXT EVENT CARD
+====================================================== */
+
+.next-event {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-left: 6px solid #C62828;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    overflow: hidden;
+}
+
+.next-event-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    background: #003B7A;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.next-event-badge i {
+    font-size: 2rem;
+}
+
+.next-event-body {
+    padding: 30px 34px;
+}
+
+.next-event-body h3 {
+    margin-bottom: 10px;
+    color: #003B7A;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.4rem;
+}
+
+.next-event-body > p {
+    margin-bottom: 20px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.next-event-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 24px;
+    margin-bottom: 24px;
+}
+
+.next-event-details dt {
+    color: #C62828;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.next-event-details dd {
+    margin: 2px 0 0;
+    color: #2C2C2C;
+    font-weight: 500;
+}
+
+.next-event-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    background: #003B7A;
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.next-event-btn:hover {
+    background: #C62828;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    .next-event { grid-template-columns: 1fr; }
+    .next-event-badge { flex-direction: row; padding: 16px; }
+    .next-event-badge i { font-size: 1.3rem; }
+    .next-event-body { padding: 24px 22px; }
+    .next-event-details { grid-template-columns: 1fr; }
+}
+
+
+/* ======================================================
+   PREVIOUS SEMINARS
+====================================================== */
+
+.past-seminars {
+    max-width: 900px;
+    margin: 60px auto 0;
+}
+
+.past-seminars-title {
+    margin-bottom: 22px;
+    color: #003B7A;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.35rem;
+}
+
+.past-seminar {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    overflow: hidden;
+}
+
+.past-seminar img {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+.past-seminar figcaption {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: 30px;
+}
+
+.past-seminar figcaption h4 {
+    color: #003B7A;
+    font-size: 1.2rem;
+}
+
+.past-seminar figcaption p {
+    color: #555;
+    line-height: 1.7;
+}
+
+/* If the photo file is missing, show the caption alone */
+.past-seminar.no-photo { grid-template-columns: 1fr; }
+.past-seminar.no-photo img { display: none; }
+
+@media (max-width: 700px) {
+    .past-seminar { grid-template-columns: 1fr; }
+    .past-seminar img { min-height: 200px; }
+    .past-seminar figcaption { padding: 22px; }
+}
+
+
+/* ======================================================
+   LATEST NEWS - rotating carousel
+====================================================== */
+
+.news-carousel {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.news-viewport {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.news-track {
+    display: flex;
+    transition: transform .7s ease;
+}
+
+.news-slide {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 260px;
+}
+
+.news-slide:has(.news-photo) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.news-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-caption {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 40px;
+}
+
+.news-date {
+    align-self: flex-start;
+    padding: 4px 14px;
+    background: #003B7A;
+    color: #fff;
+    border-radius: 50px;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+}
+
+.news-caption h3 {
+    color: #003B7A;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.4rem;
+    line-height: 1.3;
+}
+
+.news-caption p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.news-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.news-prev,
+.news-next {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #E5E7EB;
+    border-radius: 50%;
+    background: #fff;
+    color: #003B7A;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+
+.news-prev:hover,
+.news-next:hover {
+    background: #003B7A;
+    color: #fff;
+}
+
+.news-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.news-dots button {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #CBD5E1;
+    cursor: pointer;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.news-dots button.active {
+    background: #C62828;
+    transform: scale(1.3);
+}
+
+@media (max-width: 700px) {
+    .news-slide:has(.news-photo) { grid-template-columns: 1fr; }
+    .news-caption { padding: 28px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .news-track { transition: none; }
+}
