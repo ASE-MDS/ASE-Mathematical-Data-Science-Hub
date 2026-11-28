@@ -339,3 +339,17 @@ img{
     }
 
 }
+
+
+/* ======================================================
+   INACTIVE LINKS (no destination yet) - never look clickable
+====================================================== */
+
+.is-soon,
+.is-soon:hover {
+    opacity: .5;
+    cursor: default;
+    pointer-events: none;
+    filter: grayscale(.4);
+    transform: none;
+}
