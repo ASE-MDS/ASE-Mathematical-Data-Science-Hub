@@ -1,0 +1,307 @@
+<!-- ================= CONTACT PAGE ================= -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Donation Letter | MDS</title>
+
+
+    <!-- ================= GOOGLE FONTS ================= -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- ================= FONT AWESOME ================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+    <!-- ================= MAIN CSS ================= -->
+
+    <link
+        rel="stylesheet"
+        href="assets/css/style.css">
+
+    <link
+        rel="stylesheet"
+        href="assets/css/navbar.css">
+
+    <link
+        rel="stylesheet"
+        href="assets/css/letter.css">
+
+    <link
+        rel="stylesheet"
+        href="assets/css/footer.css">
+
+    <link
+        rel="stylesheet"
+        href="assets/css/responsive.css">
+
+</head>
+<body>
+
+<!-- ======================================================
+     NAVBAR PRINCIPALE
+====================================================== -->
+
+<nav class="navbar">
+
+
+    <!-- ================= LOGO ================= -->
+
+    <a
+        href="index.html"
+        class="logo">
+
+        MDS
+
+    </a>
+
+
+
+    <!-- ================= MOBILE MENU CHECKBOX ================= -->
+
+    <input
+        type="checkbox"
+        id="menu-toggle"
+        class="menu-checkbox">
+
+
+
+    <!-- ================= HAMBURGER BUTTON ================= -->
+
+    <label
+        for="menu-toggle"
+        class="menu-toggle">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </label>
+
+
+
+    <!-- ================= MAIN NAVIGATION ================= -->
+
+    <div class="nav-links">
+
+
+        <a href="about.html">
+
+            About
+
+        </a>
+
+
+        <a href="research.html">
+
+            Research
+
+        </a>
+
+
+        <a
+            href="contact.html">
+
+            Contact
+
+        </a>
+
+
+    </div>
+
+
+</nav>
+
+
+
+
+<main class="letter-page">
+
+    <div class="letter-actions">
+        <a href="contact.html#donation" class="letter-back"><i class="fa-solid fa-arrow-left"></i> Back to Contact</a>
+        <button type="button" onclick="window.print()" class="letter-print"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
+    </div>
+
+    <article class="letter">
+
+        <header class="letter-head">
+            <h1>Mathematical Data Science Club</h1>
+            <p>African School of Economics</p>
+        </header>
+
+        <p class="letter-subject"><strong>Subject:</strong> Request for support &ndash; Mathematical Data Science Club</p>
+
+        <p>Dear Sir or Madam,</p>
+
+        <p>
+            The Mathematical Data Science Club (MDS) is a student-led academic
+            organization at the African School of Economics, founded in December 2025.
+            It brings together students passionate about mathematics, statistics,
+            economics, finance, artificial intelligence and data science, and gives
+            them a place to learn from one another and to carry out research
+            addressing Africa&rsquo;s development challenges.
+        </p>
+
+        <p>
+            Through seminars, workshops, research meetings, open data resources and
+            collaborative projects, the club trains a new generation of rigorous,
+            ethical and socially engaged researchers. Our activities depend on the
+            commitment of our members, and on the support of partners who share our
+            conviction that quantitative training and collaboration go hand in hand.
+        </p>
+
+        <p>With your contribution, we will be able to:</p>
+
+        <ul>
+            <li>organize seminars, workshops and research meetings;</li>
+            <li>develop open learning materials and open data resources;</li>
+            <li>support fieldwork and data collection led by our members;</li>
+            <li>help students present their research and take part in academic events.</li>
+        </ul>
+
+        <p>
+            To make a donation, or to receive our banking details, please write to
+            <a href="mailto:contactasemds@gmail.com?subject=Donation%20to%20the%20MDS%20Club">contactasemds@gmail.com</a>
+            with the subject &ldquo;Donation&rdquo;. We will answer promptly and
+            acknowledge every contribution received.
+        </p>
+
+        <p>
+            Thank you for considering this request. We would be glad to tell you more
+            about the club and its projects.
+        </p>
+
+        <p class="letter-sign">
+            Sincerely,<br>
+            <strong>The Mathematical Data Science Club</strong><br>
+            African School of Economics
+        </p>
+
+    </article>
+
+</main>
+
+<!-- ======================================================
+     FOOTER
+====================================================== -->
+
+<footer>
+
+
+    <div class="footer-container">
+
+
+        <!-- ================= BLOC 1 ================= -->
+
+        <div class="footer-column">
+
+
+            <div>
+
+
+                <h4>
+
+                    Mathematical Data Science Club
+
+                </h4>
+
+
+                <p>
+
+                    African School of Economics
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= BLOC 2 : EMAILS ================= -->
+
+        <div class="footer-column footer-email">
+
+
+            <i class="fa-regular fa-envelope"></i>
+
+
+            <div>
+
+
+                <p>
+
+                    <a
+                        href="mailto:jean-claude@africanschoolofeconomics.com">
+
+                        jean-claude@africanschoolofeconomics.com
+
+                    </a>
+
+                </p>
+
+
+                <p>
+
+                    <a
+                        href="mailto:contactasemds@gmail.com">
+
+                        contactasemds@gmail.com
+
+                    </a>
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= BLOC 3 : COPYRIGHT ================= -->
+
+        <div
+            class="footer-column copyright">
+
+
+            <p>
+
+                © 2026 ASE-MDS
+
+                <br>
+
+                All Rights Reserved.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</footer>
+
+
+
+</body>
+</html>
