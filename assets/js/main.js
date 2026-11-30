@@ -7,18 +7,18 @@ if ($("ring")) {
    Each research area: n = area number, sym = symbol shown on the ring.
    To show a picture instead of the symbol, put the file in /images and
    set img, e.g.  img: "images/agriculture.jpg"
-   icon = drawing shown in the circle (img, if set, replaces it). */
+   sym = symbol shown in the circle (img, if set, replaces it). */
 const AREAS = [
-  {n:1, name:"Mathematics", text:"Research activities in mathematical methods and quantitative approaches.", icon:'<path d="M5 7h14M9 7v11M15 7v8c0 2 1 3 3 3"/>', img:""},
-  {n:2, name:"Statistics", text:"Statistical methods, modelling and data analysis.", icon:'<path d="M4 20h16M7 20v-7M12 20V6M17 20v-10"/>', img:""},
-  {n:3, name:"Data Science", text:"Data-driven methods, computational analysis and applied research.", icon:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>', img:""},
-  {n:4, name:"Econometrics", text:"Quantitative methods for economic and financial research.", icon:'<path d="M4 4v16h16"/><path d="M7 16l4-4 3 2 5-6"/><circle cx="7" cy="16" r=".8"/><circle cx="11" cy="12" r=".8"/><circle cx="19" cy="8" r=".8"/>', img:""},
-  {n:5, name:"Agriculture", text:"Precision agriculture, crop modelling and data-driven farming systems.", icon:'<path d="M12 21v-9"/><path d="M12 12C12 8 9 5.5 5 5.5c0 4 3 6.5 7 6.5zM12 14.5c0-3 2.3-5 7-5 0 4-3 6-7 5z"/>', img:""},
-  {n:6, name:"Artificial Intelligence", text:"Machine learning, deep learning, intelligent systems and AI-driven decision making.", icon:'<circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M8 6.5l8 4.5M8 17.5l8-4.5M6 8v8"/>', img:""},
-  {n:7, name:"Education", text:"Learning analytics, educational technologies and quantitative approaches for teaching and assessment.", icon:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>', img:""},
-  {n:8, name:"Economics", text:"Economic modelling, policy analysis and evidence-based decision making using quantitative methods.", icon:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>', img:""},
-  {n:9, name:"Finance", text:"Financial modelling, pricing, risk analysis, portfolio optimization and quantitative investment strategies.", icon:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5v11"/>', img:""},
-  {n:10, name:"Computational Econometrics", text:"Advanced computational techniques for econometric modelling, simulation and quantitative analysis.", icon:'<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>', img:""}
+  {n:1, sym:"π", name:"Mathematics", text:"Research activities in mathematical methods and quantitative approaches.", img:""},
+  {n:2, sym:"σ", name:"Statistics", text:"Statistical methods, modelling and data analysis.", img:""},
+  {n:3, sym:"{ }", name:"Data Science", text:"Data-driven methods, computational analysis and applied research.", img:""},
+  {n:4, sym:"β", name:"Econometrics", text:"Quantitative methods for economic and financial research.", img:""},
+  {n:5, sym:"Δ", name:"Agriculture", text:"Precision agriculture, crop modelling and data-driven farming systems.", img:""},
+  {n:6, sym:"∇", name:"Artificial Intelligence", text:"Machine learning, deep learning, intelligent systems and AI-driven decision making.", img:""},
+  {n:7, sym:"λ", name:"Education", text:"Learning analytics, educational technologies and quantitative approaches for teaching and assessment.", img:""},
+  {n:8, sym:"ψ", name:"Economics", text:"Economic modelling, policy analysis and evidence-based decision making using quantitative methods.", img:""},
+  {n:9, sym:"%", name:"Finance", text:"Financial modelling, pricing, risk analysis, portfolio optimization and quantitative investment strategies.", img:""},
+  {n:10, sym:"≈", name:"Computational Econometrics", text:"Advanced computational techniques for econometric modelling, simulation and quantitative analysis.", img:""}
 ];
 const N = AREAS.length, STEP = 360 / N, S = 1;   /* S = area shown on top at start */
 const NEXT_EVENT = {title:"Research Presentation Meeting", date:"2026-11-12"};
@@ -50,7 +50,7 @@ const nodes = AREAS.map(a => {
   const b = document.createElement("button");
   b.type = "button"; b.className = "node"; b.setAttribute("aria-label", a.name);
   if (a.img) { const im = document.createElement("img"); im.src = a.img; im.alt = ""; b.appendChild(im); }
-  else b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + a.icon + '</svg>';
+  else b.textContent = a.sym;
   b.addEventListener("click", () => goTo(a.n));
   ring.appendChild(b);
   return b;
