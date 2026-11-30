@@ -116,11 +116,17 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
   document.querySelectorAll(".pane").forEach(p => p.hidden = p.id !== t.dataset.pane);
 }));
-(() => {
-  const tr = $("track"); if (!tr) return; const n = tr.children.length; let i = 0, tm;
-  const go = k => { i = (k + n) % n; tr.style.transform = "translateX(-" + i * 100 + "%)"; };
-  const run = () => { clearInterval(tm); if (!reduce) tm = setInterval(() => go(i + 1), 5000); };
-  $("prev").onclick = () => { go(i - 1); run(); };
-  $("next").onclick = () => { go(i + 1); run(); };
+function carousel(trackId, prevId, nextId) {
+  const tr = $(trackId); if (!tr) return;
+  const n = tr.children.length; let i = 0, tm;
+  const pv = () => parseInt(getComputedStyle(tr).getPropertyValue("--pv")) || 1;
+  const max = () => Math.max(0, n - pv());
+  const go = k => { i = k > max() ? 0 : k < 0 ? max() : k; tr.style.transform = "translateX(-" + i * 100 / pv() + "%)"; };
+  const run = () => { clearInterval(tm); if (!reduce && max() > 0) tm = setInterval(() => go(i + 1), 5000); };
+  $(prevId).onclick = () => { go(i - 1); run(); };
+  $(nextId).onclick = () => { go(i + 1); run(); };
+  addEventListener("resize", () => { go(Math.min(i, max())); run(); });
   run();
-})();
+}
+carousel("track", "prev", "next");
+carousel("mtrack", "mprev", "mnext");
