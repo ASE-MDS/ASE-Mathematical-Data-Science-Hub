@@ -1,142 +1,18 @@
-<!-- ================= CONTACT PAGE ================= -->
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-    <title>Donation Letter | MDS</title>
-
-
-    <!-- ================= GOOGLE FONTS ================= -->
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-
-    <!-- ================= FONT AWESOME ================= -->
-
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-
-    <!-- ================= MAIN CSS ================= -->
-
-    <link
-        rel="stylesheet"
-        href="assets/css/style.css">
-
-    <link
-        rel="stylesheet"
-        href="assets/css/navbar.css">
-
-    <link
-        rel="stylesheet"
-        href="assets/css/letter.css">
-
-    <link
-        rel="stylesheet"
-        href="assets/css/footer.css">
-
-    <link
-        rel="stylesheet"
-        href="assets/css/responsive.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donation Letter | ASE-MDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-<!-- ======================================================
-     NAVBAR PRINCIPALE
-====================================================== -->
-
-<nav class="navbar">
-
-
-    <!-- ================= LOGO ================= -->
-
-    <a
-        href="index.html"
-        class="logo">
-
-        MDS
-
-    </a>
-
-
-
-    <!-- ================= MOBILE MENU CHECKBOX ================= -->
-
-    <input
-        type="checkbox"
-        id="menu-toggle"
-        class="menu-checkbox">
-
-
-
-    <!-- ================= HAMBURGER BUTTON ================= -->
-
-    <label
-        for="menu-toggle"
-        class="menu-toggle">
-
-        <i class="fa-solid fa-bars"></i>
-
-    </label>
-
-
-
-    <!-- ================= MAIN NAVIGATION ================= -->
-
-    <div class="nav-links">
-
-
-        <a href="about.html">
-
-            About
-
-        </a>
-
-
-        <a href="research.html">
-
-            Research
-
-        </a>
-
-
-        <a
-            href="contact.html">
-
-            Contact
-
-        </a>
-
-
-    </div>
-
-
-</nav>
-
-
-
-
-<main class="letter-page">
-
-    <div class="letter-actions">
-        <a href="contact.html#donation" class="letter-back"><i class="fa-solid fa-arrow-left"></i> Back to Contact</a>
-        <button type="button" onclick="window.print()" class="letter-print"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
-    </div>
-
-    <article class="letter">
+<header class="nav"><a class="brand" href="index.html">MDS · ASE</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="activities.html">Activities</a><a href="research.html">Research</a><a href="contact.html">Contact</a><a class="btn" href="mailto:contactasemds@gmail.com?subject=Join%20the%20MDS%20Club&body=Hello%2C%0A%0AI%20would%20like%20to%20join%20the%20Mathematical%20Data%20Science%20Club.%0A%0AName%3A%0AProgram%3A%0AAreas%20of%20interest%3A">Join the group</a></nav></header>
+<main class="letter-wrap"><div class="letter-actions"><a class="btn" href="contact.html#support">← Back to Contact</a><button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button></div><article class="letter">
 
         <header class="letter-head">
             <h1>Mathematical Data Science Club</h1>
@@ -191,117 +67,8 @@
             African School of Economics
         </p>
 
-    </article>
-
-</main>
-
-<!-- ======================================================
-     FOOTER
-====================================================== -->
-
-<footer>
-
-
-    <div class="footer-container">
-
-
-        <!-- ================= BLOC 1 ================= -->
-
-        <div class="footer-column">
-
-
-            <div>
-
-
-                <h4>
-
-                    Mathematical Data Science Club
-
-                </h4>
-
-
-                <p>
-
-                    African School of Economics
-
-                </p>
-
-
-            </div>
-
-
-        </div>
-
-
-
-        <!-- ================= BLOC 2 : EMAILS ================= -->
-
-        <div class="footer-column footer-email">
-
-
-            <i class="fa-regular fa-envelope"></i>
-
-
-            <div>
-
-
-                <p>
-
-                    <a
-                        href="mailto:jean-claude@africanschoolofeconomics.com">
-
-                        jean-claude@africanschoolofeconomics.com
-
-                    </a>
-
-                </p>
-
-
-                <p>
-
-                    <a
-                        href="mailto:contactasemds@gmail.com">
-
-                        contactasemds@gmail.com
-
-                    </a>
-
-                </p>
-
-
-            </div>
-
-
-        </div>
-
-
-
-        <!-- ================= BLOC 3 : COPYRIGHT ================= -->
-
-        <div
-            class="footer-column copyright">
-
-
-            <p>
-
-                © 2026 ASE-MDS
-
-                <br>
-
-                All Rights Reserved.
-
-            </p>
-
-
-        </div>
-
-
-    </div>
-
-
-</footer>
-
-
-
+    </article></main>
+<footer class="foot"><p>Mathematical Data Science Club · African School of Economics</p><p><a href="mailto:jean-claude@africanschoolofeconomics.com">jean-claude@africanschoolofeconomics.com</a> · <a href="mailto:contactasemds@gmail.com">contactasemds@gmail.com</a></p><p>© 2026 ASE-MDS. All rights reserved.</p></footer>
+<script src="assets/js/main.js"></script>
 </body>
 </html>
