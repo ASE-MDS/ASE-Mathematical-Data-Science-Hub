@@ -1,60 +1,126 @@
-// ===============================
-// Mobile Navigation
-// ===============================
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+/* Home page: ring hero */
+if ($("ring")) {
+/* ---- Edit here ------------------------------------------------------
+   Each research area: n = area number, sym = symbol shown on the ring.
+   To show a picture instead of the symbol, put the file in /images and
+   set img, e.g.  img: "images/agriculture.jpg"
+   Areas 3, 4 and 5 come from the video; the others are placeholders. */
+const AREAS = [
+  {n:1, sym:"π",   name:"Mathematics",             text:"Research activities in mathematical methods and quantitative approaches.", img:""},
+  {n:2, sym:"σ",   name:"Statistics",              text:"Statistical methods, modelling and data analysis.", img:""},
+  {n:3, sym:"{ }", name:"Data Science",            text:"Data-driven methods, computational analysis and applied research.", img:""},
+  {n:4, sym:"β",   name:"Econometrics",            text:"Quantitative methods for economic and financial research.", img:""},
+  {n:5, sym:"Δ",   name:"Agriculture",             text:"Precision agriculture, crop modelling and data-driven farming systems.", img:""},
+  {n:6, sym:"∇",   name:"Artificial Intelligence", text:"Machine learning, deep learning, intelligent systems and AI-driven decision making.", img:""},
+  {n:7, sym:"ψ",   name:"Education",               text:"Learning analytics, educational technologies and quantitative approaches for teaching and assessment.", img:""},
+  {n:8, sym:"%",   name:"Economics",               text:"Economic modelling, policy analysis and evidence-based decision making using quantitative methods.", img:""}
+];
+const NEXT_EVENT = {title:"Research Presentation Meeting", date:"2026-11-12"};
+const STEP_MS = 5000;   /* time between two rotations */
+/* -------------------------------------------------------------------- */
 
-menuToggle.addEventListener("click", () => {
+const ring = $("ring"), core = $("core"), ticks = $("ticks");
+const NS = "http://www.w3.org/2000/svg";
 
-    navLinks.classList.toggle("show");
+/* next event */
+$("nextTitle").textContent = NEXT_EVENT.title;
+$("nextDate").textContent = new Date(NEXT_EVENT.date + "T12:00:00").toLocaleDateString("en-GB",
+  {weekday:"long", day:"numeric", month:"long", year:"numeric"}).replace(",", "");
 
+/* tick marks (rotate with the ring) */
+for (let i = 0; i < 120; i++) {
+  const a = i * 3, accent = (a % 45 === 12), long = (i % 5 === 0);
+  const l = document.createElementNS(NS, "line");
+  l.setAttribute("x1", 0); l.setAttribute("x2", 0);
+  l.setAttribute("y1", -290);
+  l.setAttribute("y2", accent ? -268 : long ? -274 : -280);
+  l.setAttribute("class", "tick" + (accent ? " accent" : long ? " long" : ""));
+  l.setAttribute("transform", "rotate(" + a + ")");
+  ticks.appendChild(l);
+}
+
+/* nodes: area n sits (n-5)*45 degrees clockwise from the top */
+const nodes = AREAS.map(a => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "node"; b.setAttribute("aria-label", a.name);
+  if (a.img) { const im = document.createElement("img"); im.src = a.img; im.alt = ""; b.appendChild(im); }
+  else b.textContent = a.sym;
+  b.addEventListener("click", () => goTo(a.n));
+  ring.appendChild(b);
+  return b;
 });
 
+let R = 0, raf = 0, timer = 0, shown = 0, paused = reduce;
 
-// ===============================
-// Latest News carousel (auto-rotating)
-// ===============================
-document.querySelectorAll(".news-carousel").forEach((carousel) => {
-
-    const track  = carousel.querySelector(".news-track");
-    const slides = Array.from(carousel.querySelectorAll(".news-slide"));
-    const dotBox = carousel.querySelector(".news-dots");
-    const prev   = carousel.querySelector(".news-prev");
-    const next   = carousel.querySelector(".news-next");
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let index = 0;
-    let timer = null;
-
-    const dots = slides.map((_, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", "Go to news " + (i + 1));
-        dot.addEventListener("click", () => { go(i); restart(); });
-        dotBox.appendChild(dot);
-        return dot;
+function render() {
+  AREAS.forEach((a, i) => {
+    const t = ((a.n - 5) * 45 + R) * Math.PI / 180;
+    nodes[i].style.left = (50 + 40 * Math.sin(t)) + "%";
+    nodes[i].style.top  = (50 - 40 * Math.cos(t)) + "%";
+  });
+  ticks.setAttribute("transform", "rotate(" + R + ")");
+  const top = ((5 - Math.round(R / 45) - 1) % 8 + 8) % 8 + 1;
+  if (top !== shown) {
+    shown = top;
+    const a = AREAS[top - 1];
+    nodes.forEach((n, i) => {
+      n.classList.toggle("active", i === top - 1);
+      n.setAttribute("aria-pressed", i === top - 1 ? "true" : "false");
     });
+    $("coreNo").textContent = "AREA " + a.n + " OF " + AREAS.length;
+    $("coreName").textContent = a.name;
+    $("coreText").textContent = a.text;
+    core.classList.remove("flash"); void core.offsetWidth; core.classList.add("flash");
+  }
+}
 
-    function go(i) {
-        index = (i + slides.length) % slides.length;
-        track.style.transform = "translateX(-" + (index * 100) + "%)";
-        dots.forEach((d, k) => d.classList.toggle("active", k === index));
-        slides.forEach((s, k) => s.setAttribute("aria-hidden", k === index ? "false" : "true"));
-    }
+function animateBy(d) {
+  cancelAnimationFrame(raf);
+  const from = R, to = R + d, t0 = performance.now(), dur = reduce ? 0 : 900;
+  if (!dur) { R = to; render(); return; }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const tick = now => {
+    const t = Math.min(1, (now - t0) / dur);
+    R = from + (to - from) * ease(t); render();
+    if (t < 1) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
 
-    function stop()    { clearInterval(timer); timer = null; }
-    function start()   { if (reduce || slides.length < 2) return; stop(); timer = setInterval(() => go(index + 1), 5000); }
-    function restart() { stop(); start(); }
+function goTo(n) {
+  const target = (5 - n) * 45;
+  const d = ((target - R) % 360 + 540) % 360 - 180;
+  if (Math.abs(d) > 0.5) animateBy(d);
+  restart();
+}
 
-    prev.addEventListener("click", () => { go(index - 1); restart(); });
-    next.addEventListener("click", () => { go(index + 1); restart(); });
+function stop()  { clearInterval(timer); timer = 0; }
+function start() { if (!paused) { stop(); timer = setInterval(() => animateBy(45), STEP_MS); } }
+function restart() { stop(); start(); }
 
-    carousel.addEventListener("mouseenter", stop);
-    carousel.addEventListener("mouseleave", start);
-    carousel.addEventListener("focusin", stop);
-    carousel.addEventListener("focusout", start);
+const btn = $("pause");
+function syncButton() {
+  btn.textContent = paused ? "Resume rotation" : "Pause rotation";
+  btn.setAttribute("aria-pressed", paused ? "true" : "false");
+}
+btn.addEventListener("click", () => { paused = !paused; syncButton(); paused ? stop() : start(); });
 
-    go(0);
-    start();
-});
+render(); syncButton(); start();
+}
+
+/* Tabs (Activities page) and news carousel (Home page) */
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+  document.querySelectorAll(".pane").forEach(p => p.hidden = p.id !== t.dataset.pane);
+}));
+(() => {
+  const tr = $("track"); if (!tr) return; const n = tr.children.length; let i = 0, tm;
+  const go = k => { i = (k + n) % n; tr.style.transform = "translateX(-" + i * 100 + "%)"; };
+  const run = () => { clearInterval(tm); if (!reduce) tm = setInterval(() => go(i + 1), 5000); };
+  $("prev").onclick = () => { go(i - 1); run(); };
+  $("next").onclick = () => { go(i + 1); run(); };
+  run();
+})();
