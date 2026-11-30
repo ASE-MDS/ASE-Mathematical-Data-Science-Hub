@@ -148,4 +148,5 @@ html{scroll-padding-top:72px}
 @media(max-width:620px){#mtrack{--pv:1}}
 @media print{body{padding-top:0}}
 .node{width:8.6%}.node.active{width:11.6%}
-.node svg{width:54%;height:54%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.node{line-height:1;padding:0;text-align:center}
+.node.active{padding:0}
