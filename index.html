@@ -1,209 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Mathematical Data Science Club | ASE-MDS</title>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/navbar.css">
-    <link rel="stylesheet" href="assets/css/hero.css">
-    <link rel="stylesheet" href="assets/css/cards.css">
-    <link rel="stylesheet" href="assets/css/footer.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical Data Science Club | ASE-MDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-
 <body>
+<header class="nav"><a class="brand" href="index.html">MDS · ASE</a>
+<nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="activities.html">Activities</a><a href="research.html">Research</a><a href="contact.html">Contact</a><a class="btn" href="mailto:contactasemds@gmail.com?subject=Join%20the%20MDS%20Club&body=Hello%2C%0A%0AI%20would%20like%20to%20join%20the%20Mathematical%20Data%20Science%20Club.%0A%0AName%3A%0AProgram%3A%0AAreas%20of%20interest%3A">Join the group</a></nav></header>
+<main class="hero" id="top">
 
-    <!-- ================= NAVBAR ================= -->
+  <section>
+    <p class="eyebrow">AFRICAN SCHOOL OF ECONOMICS</p>
+    <h1>Mathematical Data Science Club</h1>
+    <p class="lead">Student-led seminars, workshops and research that bring mathematics, statistics, economics and data science together. Eight research areas turn around the ring. Select one to bring it to the top.</p>
 
-<nav class="navbar">
-
-    <!-- MDS = Home -->
-    <a href="index.html" class="logo active">
-        MDS
-    </a>
-
-    <!-- Mobile menu checkbox -->
-    <input
-        type="checkbox"
-        id="menu-toggle"
-        class="menu-checkbox">
-
-    <!-- Hamburger button -->
-    <label
-        for="menu-toggle"
-        class="menu-toggle">
-
-        <i class="fa-solid fa-bars"></i>
-
-    </label>
-
-    <!-- Navigation links -->
-    <div class="nav-links">
-
-        <a href="about.html">About</a>
-
-        <a href="research.html">Research</a>
-
-        <a href="contact.html">Contact</a>
-
+    <div class="next">
+      <p class="next-label">NEXT EVENT</p>
+      <p class="next-title" id="nextTitle"></p>
+      <p class="next-date" id="nextDate"></p>
     </div>
 
-</nav>
+    <button class="pause" id="pause" type="button" aria-pressed="false">Pause rotation</button>
+  </section>
 
-    <!-- ================= HERO ================= -->
-
-    <header class="hero">
-
-        <div class="overlay"></div>
-
-        <div class="hero-content">
-
-            <h1>
-                Mathematical Data Science Club
-            </h1>
-
-            <h2>
-                African School of Economics
-            </h2>
-
-            <div class="hero-line"></div>
-
-            <p>
-
-                Advancing field knowledge through Data Science grounded in applied mathematics, Statistics, Economics, Collaboration and Innovation.
-
-            </p>
-
-            <span>
-
-                Part of the African School of Economics
-
-            </span>
-
-        </div>
-
-    </header>
-
-    <!-- ================= EXPLORE ================= -->
-
-    <section class="explore">
-
-        <h2>
-            Explore the Club
-        </h2>
-
-        <div class="section-line"></div>
-
-        <div class="card-container">
-
-    <a href="about.html" class="club-card">
-
-        <i class="fa-solid fa-users"></i>
-
-        <h3>ABOUT</h3>
-
-        <span><i class="fa-solid fa-arrow-right"></i></span>
-
-    </a>
-
-    <a href="research.html" class="club-card">
-
-        <i class="fa-solid fa-book-open"></i>
-
-        <h3>RESEARCH</h3>
-
-        <span><i class="fa-solid fa-arrow-right"></i></span>
-
-    </a>
-
-    <a href="contact.html" class="club-card">
-
-        <i class="fa-regular fa-envelope"></i>
-
-        <h3>CONTACT</h3>
-
-        <span><i class="fa-solid fa-arrow-right"></i></span>
-
-    </a>
-
-</div>
-    </section>
-
-    <!-- ================= FOOTER ================= -->
-
-    <footer>
-
-    <div class="footer-container">
-
-        <!-- Bloc 1 -->
-        <div class="footer-column">
-
-            <div>
-                <h4>Mathematical Data Science Club</h4>
-                <p>African School of Economics</p>
-            </div>
-
-        </div>
-
-
-        <!-- Bloc 2 : Emails -->
-        <div class="footer-column footer-email">
-
-            <i class="fa-regular fa-envelope"></i>
-
-            <div>
-
-                <p>
-                    <a href="mailto:jean-claude@africanschoolofeconomics.com">
-                        jean-claude@africanschoolofeconomics.com
-                    </a>
-                </p>
-
-                <p>
-                    <a href="mailto:contactasemds@gmail.com">
-                        contactasemds@gmail.com
-                    </a>
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Bloc 3 : Copyright -->
-        <div class="footer-column copyright">
-
-            <p>
-                © 2026 ASE-MDS
-                <br>
-                All Rights Reserved.
-            </p>
-
-        </div>
-
+  <section class="ring" id="ring" role="group" aria-label="Research areas">
+    <svg viewBox="-300 -300 600 600" aria-hidden="true">
+      <circle class="orbit" r="240"/>
+      <g id="ticks"></g>
+    </svg>
+    <span class="marker" aria-hidden="true"></span>
+    <div class="core" id="core" aria-live="polite">
+      <p class="core-no" id="coreNo"></p>
+      <p class="core-name" id="coreName"></p>
+      <p class="core-text" id="coreText"></p>
     </div>
+  </section>
 
-</footer>
-
-    <script src="assets/js/main.js"></script>
-
+</main><section class="sec" id="news"><h2>Latest news</h2>
+<!-- To show a picture on a slide, add inside the slide: <img src="assets/images/news/FILE.jpg" alt="Short description"> -->
+<div class="car"><div class="view"><div class="track" id="track"><article class="slide"><time>2026</time><h3>Business Group meeting</h3><p>Agribusiness Focus group meeting Re-discovering the local value of Agoue</p></article><article class="slide"><time>21 August 2026</time><h3>Successful B.Sc. defense of Regine</h3><p>Economic and Institutional Determinants of Export-Revenue Repatriation in the WAEMU.</p></article><article class="slide"><time>2026</time><h3>Meeting with David</h3><p>Seminar on Agricultural Economics and future collaborations.</p></article><article class="slide"><time>2026</time><h3>Presentations</h3><p>Students regularly present research and technical projects.</p></article></div></div>
+<div class="ctl"><button id="prev" type="button" aria-label="Previous news">‹</button><button id="next" type="button" aria-label="Next news">›</button></div></div></section><section class="sec" id="who"><h2>Who we are</h2><p class="body">The Mathematical Data Science Club is a student-led academic organization at the African School of Economics, bringing together students passionate about mathematics, statistics, economics, finance, artificial intelligence and data science.</p><p style="margin-top:22px"><a class="btn" href="about.html">About the club</a></p></section>
+<footer class="foot"><p>Mathematical Data Science Club · African School of Economics</p><p><a href="mailto:jean-claude@africanschoolofeconomics.com">jean-claude@africanschoolofeconomics.com</a> · <a href="mailto:contactasemds@gmail.com">contactasemds@gmail.com</a></p><p>© 2026 ASE-MDS. All rights reserved.</p></footer>
+<script src="assets/js/main.js"></script>
 </body>
-
 </html>
