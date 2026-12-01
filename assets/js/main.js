@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const todayISO = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Home page: ring hero */
@@ -29,9 +30,11 @@ const ring = $("ring"), core = $("core"), ticks = $("ticks");
 const NS = "http://www.w3.org/2000/svg";
 
 /* next event */
-$("nextTitle").textContent = NEXT_EVENT.title;
-$("nextDate").textContent = new Date(NEXT_EVENT.date + "T12:00:00").toLocaleDateString("en-GB",
-  {weekday:"long", day:"numeric", month:"long", year:"numeric"}).replace(",", "");
+const upcoming = NEXT_EVENT.date >= todayISO;   /* a past date is replaced by "To be announced" */
+$("nextTitle").textContent = upcoming ? NEXT_EVENT.title : "To be announced";
+$("nextDate").textContent = upcoming ? new Date(NEXT_EVENT.date + "T12:00:00").toLocaleDateString("en-GB",
+  {weekday:"long", day:"numeric", month:"long", year:"numeric"}).replace(",", "") : "";
+$("nextDate").classList.toggle("is-upcoming", upcoming);
 
 /* tick marks (rotate with the ring) */
 for (let i = 0; i < 120; i++) {
@@ -133,3 +136,10 @@ function carousel(trackId, prevId, nextId) {
 }
 carousel("track", "prev", "next");
 carousel("mtrack", "mprev", "mnext");
+
+
+/* Event dates: red when past, green when upcoming, decided from today's date at each visit */
+document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t => {
+  const up = t.getAttribute("datetime") >= todayISO;
+  t.classList.toggle("is-upcoming", up); t.classList.toggle("is-past", !up);
+});
