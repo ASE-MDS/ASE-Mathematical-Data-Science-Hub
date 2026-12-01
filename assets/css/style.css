@@ -150,3 +150,23 @@ html{scroll-padding-top:72px}
 .node{width:8.6%}.node.active{width:11.6%}
 .node{line-height:1;padding:0;text-align:center}
 .node.active{padding:0}
+
+/* Past events must not look like the Next Event: amber is reserved for it */
+.ev time,.past time{color:var(--muted)}
+.ev time::after,.past time::after{content:" · past"}
+.slide time{color:var(--teal)}
+
+/* White space management */
+.sec{padding-top:clamp(44px,6vw,72px);padding-bottom:clamp(44px,6vw,72px)}
+.sec h2{margin-bottom:22px}
+.page-head{padding-top:clamp(36px,5vw,64px)}
+.page-head+.sec{padding-top:clamp(24px,3vw,36px)}
+.sec>.card:not(.nextcard){max-width:640px}
+#events>*:not(h2){max-width:900px}
+.car{max-width:none}
+.slide{padding:34px 44px;min-height:200px}.slide p{max-width:62ch}
+.people{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.people>.card{flex:0 1 calc((100% - 36px) / 3)}
+.foot{margin-top:clamp(20px,3vw,40px)}
+@media(max-width:860px){.people>.card{flex-basis:calc((100% - 18px) / 2)}.slide{padding:26px 22px}}
+@media(max-width:560px){.people>.card{flex-basis:100%}}
