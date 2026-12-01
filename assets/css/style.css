@@ -1,6 +1,6 @@
 :root{
   --bg:#ffffff; --ink:#0f172a; --muted:#5a6573; --line:rgba(0,0,0,.14);
-  --teal:#0e9488; --amber:#b97a00; --accent-tick:#4f7be8;
+  --teal:#0e9488; --amber:#b97a00; --past:#c62828; --upcoming:#1b7f4b; --accent-tick:#4f7be8;
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -170,3 +170,27 @@ html{scroll-padding-top:72px}
 .foot{margin-top:clamp(20px,3vw,40px)}
 @media(max-width:860px){.people>.card{flex-basis:calc((100% - 18px) / 2)}.slide{padding:26px 22px}}
 @media(max-width:560px){.people>.card{flex-basis:100%}}
+
+/* Dates: past = red, upcoming = green (set automatically by main.js) */
+.ev time,.past time{color:var(--past)}
+.ev time.is-upcoming,.past time.is-upcoming{color:var(--upcoming)}
+.ev time::after,.past time::after{content:" · past"}
+.ev time.is-upcoming::after,.past time.is-upcoming::after{content:" · upcoming"}
+.next-date.is-upcoming{color:var(--upcoming)}
+.nextcard{border-left-color:var(--upcoming)}
+.label{color:var(--upcoming)!important}
+.next-label::before{background:var(--upcoming)}
+
+/* Researchers: photos, three columns, last card in the first column */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.people>.card{flex:none}
+.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--teal);color:#ffffff;font:500 1.5rem var(--mono)}
+@media(max-width:860px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.people{grid-template-columns:1fr}}
+
+/* Cards in a row: buttons all at the same height */
+.g3>.card{display:flex;flex-direction:column}
+.g3>.card p{margin-bottom:16px}
+.g3>.card .btn,.g3>.card .chips{margin-top:auto;align-self:flex-start}
+.g3>.card .chip{padding:9px 18px;font-size:.9rem}
+.g3>.card .fmt{margin-top:auto;margin-bottom:0}
