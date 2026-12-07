@@ -1,6 +1,6 @@
 :root{
   --bg:#ffffff; --ink:#0f172a; --muted:#5a6573; --line:rgba(0,0,0,.14);
-  --teal:#0e9488; --amber:#b97a00; --past:#c62828; --upcoming:#1b7f4b; --accent-tick:#4f7be8;
+  --teal:#1a56c4; --amber:#b97a00; --past:#c62828; --upcoming:#1a56c4; --green:#1b7f4b; --accent-tick:#4f7be8;
   --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
@@ -9,7 +9,7 @@
 body{
   background:
     radial-gradient(55% 60% at 100% 38%,rgba(255,206,140,.20),transparent 62%),
-    radial-gradient(60% 60% at 72% 52%,rgba(47,212,196,.09),transparent 70%),
+    radial-gradient(60% 60% at 72% 52%,rgba(26,86,196,.08),transparent 70%),
     var(--bg);
   color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
 }
@@ -61,7 +61,7 @@ h1{font-size:clamp(2.7rem,6.2vw,4.8rem);line-height:1.02;font-weight:700;letter-
   transition:width .3s,background .3s,border-color .3s,color .3s,box-shadow .3s;
 }
 .node:hover{border-color:var(--teal);color:var(--teal)}
-.node.active{width:12.5%;background:var(--teal);border-color:var(--teal);color:#ffffff;box-shadow:0 0 26px rgba(14,148,136,.35)}
+.node.active{width:12.5%;background:var(--teal);border-color:var(--teal);color:#ffffff;box-shadow:0 0 26px rgba(26,86,196,.35)}
 .node img{width:100%;height:100%;object-fit:cover;display:block}
 
 @media (max-width:860px){
@@ -214,3 +214,14 @@ html{scroll-padding-top:72px}
 
 .dataset .doi{margin:6px 0 0;font:400 .78rem var(--mono);color:var(--muted)}
 .dataset .doi a{color:var(--teal);text-decoration:none}.dataset .doi a:hover{text-decoration:underline}
+
+/* Leader: focus line under the name */
+.card p.leader-focus{color:var(--green);font-weight:700;font-size:.92rem;margin:4px 0 10px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.gallery figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* Blue wherever the dark bold titles and the greens were */
+h1,h2,h3,h4,summary,.core-name,.next-title{color:var(--teal)}
