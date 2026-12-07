@@ -143,3 +143,15 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
   const up = t.getAttribute("datetime") >= todayISO;
   t.classList.toggle("is-upcoming", up); t.classList.toggle("is-past", !up);
 });
+
+/* Gallery: drop the photos that do not exist, show a note when none is left */
+(() => {
+  const g = $("gallery-grid"); if (!g) return;
+  const note = $("gallery-empty");
+  const check = () => { note.hidden = g.children.length > 0; };
+  g.querySelectorAll("img").forEach(im => {
+    const drop = () => { const f = im.closest("figure"); if (f) f.remove(); check(); };
+    if (im.complete && !im.naturalWidth) drop(); else im.addEventListener("error", drop);
+  });
+  check();
+})();
