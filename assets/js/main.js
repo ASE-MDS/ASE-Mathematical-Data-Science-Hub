@@ -155,3 +155,74 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
   });
   check();
 })();
+
+/* Gallery lightbox: click a photo to enlarge it. Add data-caption="Title · date" on a <figure> to show a caption here. */
+(() => {
+  const grid = $("gallery-grid"); if (!grid) return;
+  const lb = document.createElement("div");
+  lb.className = "lb"; lb.hidden = true;
+  lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo viewer");
+  lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close">×</button>' +
+    '<button type="button" class="lb-prev" aria-label="Previous photo">‹</button>' +
+    '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap" hidden></figcaption></figure>' +
+    '<button type="button" class="lb-next" aria-label="Next photo">›</button>' +
+    '<p class="lb-count" aria-live="polite"></p>';
+  document.body.appendChild(lb);
+  const img = lb.querySelector(".lb-img"), cap = lb.querySelector(".lb-cap"), count = lb.querySelector(".lb-count");
+  const btns = [...lb.querySelectorAll("button")];
+  let items = [], idx = 0, opener = null, fadeTimer = 0, closeTimer = 0;
+
+  const list = () => [...grid.querySelectorAll("figure")].filter(f => f.querySelector("img"));
+
+  function show(i, instant) {
+    idx = (i + items.length) % items.length;
+    const fig = items[idx], thumb = fig.querySelector("img");
+    const url = thumb.currentSrc || thumb.src;
+    const apply = () => {
+      img.onload = img.onerror = () => img.classList.remove("fade");
+      img.src = url; img.alt = thumb.alt;
+      const text = fig.dataset.caption || ""; cap.textContent = text; cap.hidden = !text;
+    };
+    count.textContent = (idx + 1) + " / " + items.length;
+    clearTimeout(fadeTimer);
+    if (instant || reduce) apply(); else { img.classList.add("fade"); fadeTimer = setTimeout(apply, 150); }
+    [idx + 1, idx - 1].forEach(k => { const f = items[(k + items.length) % items.length]; if (f) new Image().src = f.querySelector("img").src; });
+  }
+  function open(fig) {
+    items = list(); const i = items.indexOf(fig); if (i < 0) return;
+    clearTimeout(closeTimer); opener = document.activeElement;
+    lb.hidden = false; void lb.offsetWidth;
+    show(i, true); lb.classList.add("open");
+    document.documentElement.style.overflow = "hidden";
+    lb.querySelector(".lb-close").focus();
+  }
+  function close() {
+    lb.classList.remove("open"); document.documentElement.style.overflow = "";
+    const done = () => { lb.hidden = true; };
+    if (reduce) done(); else closeTimer = setTimeout(done, 250);
+    if (opener) opener.focus();
+  }
+
+  grid.addEventListener("click", e => { const b = e.target.closest(".g-open"); if (b) open(b.closest("figure")); });
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-fig")) close(); });
+  lb.querySelector(".lb-close").onclick = close;
+  lb.querySelector(".lb-prev").onclick = () => show(idx - 1);
+  lb.querySelector(".lb-next").onclick = () => show(idx + 1);
+  document.addEventListener("keydown", e => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "Tab") {
+      const first = btns[0], last = btns[btns.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  let x0 = null;
+  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener("touchend", e => {
+    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
