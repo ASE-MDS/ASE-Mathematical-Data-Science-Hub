@@ -289,6 +289,13 @@ a.partner:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 .gallery[data-mode="flow"].drag{cursor:grabbing}
 .gallery[data-mode="flow"] figure{position:absolute;left:50%;top:50%;width:var(--w);will-change:transform,opacity}
 .gallery[data-mode="flow"] figure:hover img{transform:none}
+.geo{grid-template-rows:1fr 1fr}.geo>:first-child{grid-row:1 / span 2}
+@media(max-width:860px){.geo{grid-template-rows:none}.geo>:first-child{grid-row:auto}}
+.people{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.people>.card{padding:18px}.people .card h3{font-size:1rem;margin-bottom:6px}.people .card p{font-size:.85rem;line-height:1.5;margin-bottom:10px}
+@media(max-width:1100px){.people{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.people{grid-template-columns:1fr}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero>section:first-child>*{animation:up .8s ease both}
 .hero>section:first-child>:nth-child(2){animation-delay:.08s}.hero>section:first-child>:nth-child(3){animation-delay:.16s}
