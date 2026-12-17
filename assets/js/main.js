@@ -122,12 +122,12 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
   document.querySelectorAll(".pane").forEach(p => p.hidden = p.id !== t.dataset.pane);
 }));
-function carousel(trackId, prevId, nextId) {
+function carousel(trackId, prevId, nextId, countId) {
   const tr = $(trackId); if (!tr) return;
   const n = tr.children.length; let i = 0, tm;
   const pv = () => parseInt(getComputedStyle(tr).getPropertyValue("--pv")) || 1;
   const max = () => Math.max(0, n - pv());
-  const go = k => { i = k > max() ? 0 : k < 0 ? max() : k; tr.style.transform = "translateX(-" + i * 100 / pv() + "%)"; };
+  const go = k => { i = k > max() ? 0 : k < 0 ? max() : k; tr.style.transform = "translateX(-" + i * 100 / pv() + "%)"; const c = countId && $(countId); if (c) c.textContent = String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0"); };
   const run = () => { clearInterval(tm); if (!reduce && max() > 0) tm = setInterval(() => go(i + 1), 5000); };
   $(prevId).onclick = () => { go(i - 1); run(); };
   $(nextId).onclick = () => { go(i + 1); run(); };
@@ -135,7 +135,7 @@ function carousel(trackId, prevId, nextId) {
   run();
 }
 carousel("track", "prev", "next");
-carousel("mtrack", "mprev", "mnext");
+carousel("mtrack", "mprev", "mnext", "mcount");
 
 
 /* Event dates: red when past, green when upcoming, decided from today's date at each visit */
