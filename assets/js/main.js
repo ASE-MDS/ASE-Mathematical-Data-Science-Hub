@@ -236,7 +236,7 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
   const obs = (cb, o) => "IntersectionObserver" in window ? new IntersectionObserver(cb, o) : null;
 
   if (!reduce) {
-    const targets = [...document.querySelectorAll(".band .kicker, .band h2, .band .card, .band .gallery figure, .band details, .band .intro, .band .chips, .band .partner, .stat")];
+    const targets = [...document.querySelectorAll(".band .kicker, .band h2, .band .card, .band details, .band .intro, .band .chips, .band .partner, .stat")];
     const r = obs(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target; r.unobserve(el); el.classList.add("in");
@@ -265,4 +265,81 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
     const d = new FormData(f), body = "Name: " + d.get("name") + "\nEmail: " + d.get("email") + "\n\n" + d.get("message");
     location.href = "mailto:contactasemds@gmail.com?subject=" + encodeURIComponent(d.get("subject") || "Message from the website") + "&body=" + encodeURIComponent(body);
   });
+})();
+
+/* Gallery coverflow: draggable 3D carousel with autoplay (pauses on hover, while dragging and while the viewer is open). The Grid button restores the grid. */
+(() => {
+  const grid = $("gallery-grid"); if (!grid || !grid.hasAttribute("data-flow")) return;
+  const ctl = document.createElement("div"); ctl.className = "gal-ctl";
+  ctl.innerHTML = '<button type="button" data-act="prev" aria-label="Previous photo">‹</button><button type="button" data-act="play"></button><button type="button" data-act="next" aria-label="Next photo">›</button><span class="gal-sep"></span><button type="button" data-mode="flow" aria-pressed="true">Coverflow</button><button type="button" data-mode="grid" aria-pressed="false">Grid</button>';
+  grid.parentNode.insertBefore(ctl, grid);
+  const playBtn = ctl.querySelector("[data-act=play]");
+  let mode = "flow", pos = 0, target = 0, raf = 0, timer = 0, playing = !reduce, hover = false, drag = null, moved = false;
+  grid.dataset.mode = mode;
+  const figs = () => [...grid.querySelectorAll("figure")];
+  const wrap = (d, n) => ((d + n / 2) % n + n) % n - n / 2;
+  const label = () => { playBtn.textContent = playing ? "Pause" : "Play"; playBtn.setAttribute("aria-label", playing ? "Pause autoplay" : "Start autoplay"); };
+
+  function layout() {
+    const f = figs(), n = f.length; if (!n) return;
+    if (mode !== "flow") { f.forEach(el => { el.style.transform = el.style.opacity = el.style.zIndex = el.style.filter = el.style.pointerEvents = ""; }); return; }
+    const W = f[0].offsetWidth || 300;
+    f.forEach((el, i) => {
+      const d = wrap(i - pos, n), a = Math.abs(d), s = Math.sign(d);
+      const x = s * (Math.min(a, 1) * W * .62 + Math.max(0, a - 1) * W * .2);
+      const z = -Math.min(a, 1) * 170 - Math.max(0, a - 1) * 50;
+      el.style.transform = "translate(-50%,-50%) translateX(" + x + "px) translateZ(" + z + "px) rotateY(" + (-s * Math.min(a, 1) * 52) + "deg)";
+      el.style.opacity = a > 3.2 ? 0 : Math.max(0, 1 - Math.max(0, a - 1.8) * .7);
+      el.style.zIndex = 100 - Math.round(a * 10);
+      el.style.filter = "brightness(" + (1 - Math.min(a, 1) * .22) + ")";
+      el.style.pointerEvents = a > 3.2 ? "none" : "";
+    });
+  }
+  function tick() {
+    raf = 0; const diff = target - pos;
+    if (reduce || Math.abs(diff) < .002) {
+      const n = figs().length; pos = target;
+      if (n) { pos = target = ((target % n) + n) % n; }
+    } else pos += diff * .12;
+    layout(); if (pos !== target) raf = requestAnimationFrame(tick);
+  }
+  const kick = () => { if (reduce) { tick(); return; } if (!raf) raf = requestAnimationFrame(tick); };
+  const go = k => { target = k; kick(); };
+  const stop = () => { clearInterval(timer); timer = 0; };
+  const start = () => {
+    stop(); if (!playing || mode !== "flow" || reduce) return;
+    timer = setInterval(() => { if (!hover && !drag && !document.hidden && !document.querySelector(".lb:not([hidden])")) go(Math.round(target) + 1); }, 3200);
+  };
+
+  grid.addEventListener("pointerdown", e => { if (mode !== "flow" || e.button) return; drag = {x: e.clientX, t: target}; moved = false; });
+  addEventListener("pointermove", e => {
+    if (!drag) return; const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 6) { moved = true; grid.classList.add("drag"); }
+    if (moved) { target = drag.t - dx / (grid.clientWidth * .16); kick(); }
+  });
+  const release = () => { if (!drag) return; drag = null; grid.classList.remove("drag"); if (moved) { target = Math.round(target); kick(); setTimeout(() => { moved = false; }, 0); } };
+  addEventListener("pointerup", release); addEventListener("pointercancel", release);
+  grid.addEventListener("click", e => {
+    if (mode !== "flow") return;
+    if (moved) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const fig = e.target.closest("figure"); if (!fig) return;
+    const f = figs(), d = wrap(f.indexOf(fig) - Math.round(pos), f.length);
+    if (Math.abs(d) >= 1) { e.preventDefault(); e.stopImmediatePropagation(); go(Math.round(pos) + Math.round(d)); start(); }
+  }, true);
+  grid.addEventListener("mouseenter", () => { hover = true; }); grid.addEventListener("mouseleave", () => { hover = false; });
+
+  ctl.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.act === "prev") { go(Math.round(target) - 1); start(); }
+    else if (b.dataset.act === "next") { go(Math.round(target) + 1); start(); }
+    else if (b.dataset.act === "play") { playing = !playing; label(); start(); }
+    else if (b.dataset.mode) {
+      mode = b.dataset.mode; grid.dataset.mode = mode;
+      ctl.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      ctl.classList.toggle("is-grid", mode === "grid"); layout(); start();
+    }
+  });
+  new MutationObserver(layout).observe(grid, {childList: true});
+  addEventListener("resize", layout);
+  label(); layout(); start();
 })();
