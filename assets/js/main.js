@@ -226,3 +226,43 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
     if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
   });
 })();
+
+/* v3: progress bar, reveal on scroll, counters, active menu item, contact form */
+(() => {
+  const bar = $("progress"), doc = document.documentElement;
+  if (!bar) return;
+  const onScroll = () => { bar.style.width = (doc.scrollTop / Math.max(1, doc.scrollHeight - doc.clientHeight) * 100) + "%"; };
+  addEventListener("scroll", onScroll, {passive: true}); onScroll();
+  const obs = (cb, o) => "IntersectionObserver" in window ? new IntersectionObserver(cb, o) : null;
+
+  if (!reduce) {
+    const targets = [...document.querySelectorAll(".band .kicker, .band h2, .band .card, .band .gallery figure, .band details, .band .intro, .band .chips, .band .partner, .stat")];
+    const r = obs(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target; r.unobserve(el); el.classList.add("in");
+      el.addEventListener("transitionend", () => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, {once: true});
+    }), {threshold: .12, rootMargin: "0px 0px -6% 0px"});
+    if (r) targets.forEach(el => { el.classList.add("rv"); el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) % 6) * 70 + "ms"; r.observe(el); });
+  }
+
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const to = +el.dataset.count; if (reduce) return;
+    const o = obs(es => es.forEach(e => {
+      if (!e.isIntersecting) return; o.unobserve(el); const t0 = performance.now();
+      const step = now => { const k = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }));
+    if (o) { el.textContent = 0; o.observe(el); }
+  });
+
+  const links = [...document.querySelectorAll(".nav nav a[href^='#']")];
+  const so = obs(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+  if (so) links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) so.observe(s); });
+
+  const f = $("contact-form");
+  if (f) f.addEventListener("submit", e => {
+    e.preventDefault(); if (f.website.value) return;
+    const d = new FormData(f), body = "Name: " + d.get("name") + "\nEmail: " + d.get("email") + "\n\n" + d.get("message");
+    location.href = "mailto:contactasemds@gmail.com?subject=" + encodeURIComponent(d.get("subject") || "Message from the website") + "&body=" + encodeURIComponent(body);
+  });
+})();
