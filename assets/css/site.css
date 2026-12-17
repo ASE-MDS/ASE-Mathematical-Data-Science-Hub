@@ -278,6 +278,17 @@ a.btn.solid:hover,button.btn.solid:hover{background:var(--navy);border-color:var
 a.partner{display:inline-block;padding:14px 24px;border:2px solid var(--c);border-radius:12px;color:var(--c);font-weight:700;font-size:1.05rem;text-decoration:none;transition:background .25s,color .25s,transform .25s}
 a.partner:hover{background:var(--c);color:#fff;transform:translateY(-3px)}
 a.partner:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.people .member img,.people .avatar{width:72px;height:72px;margin-bottom:10px}.people .avatar{font-size:1.15rem}
+.gal-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.gal-ctl button{padding:8px 16px;border:1px solid var(--line);border-radius:50px;background:transparent;color:var(--ink);font:500 .88rem var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.gal-ctl button:hover{border-color:var(--teal);color:var(--teal)}
+.gal-ctl button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.gal-sep{flex:1}.gal-ctl.is-grid [data-act]{display:none}
+.gallery img{-webkit-user-drag:none}
+.gallery[data-mode="flow"]{display:block;position:relative;--w:clamp(220px,38vw,460px);height:calc(var(--w)*.75 + 80px);perspective:1400px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.gallery[data-mode="flow"].drag{cursor:grabbing}
+.gallery[data-mode="flow"] figure{position:absolute;left:50%;top:50%;width:var(--w);will-change:transform,opacity}
+.gallery[data-mode="flow"] figure:hover img{transform:none}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero>section:first-child>*{animation:up .8s ease both}
 .hero>section:first-child>:nth-child(2){animation-delay:.08s}.hero>section:first-child>:nth-child(3){animation-delay:.16s}
