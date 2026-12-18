@@ -245,6 +245,13 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
     if (r) targets.forEach(el => { el.classList.add("rv"); el.style.transitionDelay = ([...el.parentNode.children].indexOf(el) % 6) * 70 + "ms"; r.observe(el); });
   }
 
+  /* work sessions: 2 per week from 20 Dec 2025, 3 per week from 1 July 2026 (estimate, recomputed at every visit) */
+  const sEl = $("sessions");
+  if (sEl) {
+    const day = 864e5, now = Date.now(), a = Date.UTC(2025, 11, 20), b = Date.UTC(2026, 6, 1);
+    const n = Math.floor(Math.max(0, Math.min(now, b) - a) / day * 2 / 7) + Math.floor(Math.max(0, now - b) / day * 3 / 7);
+    sEl.dataset.count = n; sEl.textContent = n;
+  }
   document.querySelectorAll("[data-count]").forEach(el => {
     const to = +el.dataset.count; if (reduce) return;
     const o = obs(es => es.forEach(e => {
