@@ -275,8 +275,8 @@ a.btn.solid:hover,button.btn.solid:hover{background:var(--navy);border-color:var
 .cform .hp{position:absolute;left:-9999px}.cform button{justify-self:start}.cform .note{color:#b9c6d6}
 .foot{background:#0b1d3a;color:#b9c6d6;margin-top:0}.foot a{color:#b9c6d6}
 .partners{display:flex;flex-wrap:wrap;gap:14px}
-a.partner{display:inline-block;padding:14px 24px;border:2px solid var(--c);border-radius:12px;color:var(--c);font-weight:700;font-size:1.05rem;text-decoration:none;transition:background .25s,color .25s,transform .25s}
-a.partner:hover{background:var(--c);color:#fff;transform:translateY(-3px)}
+a.partner{display:inline-block;padding:14px 24px;border:2px solid var(--c);border-radius:12px;background:var(--c);color:var(--t,#fff);font-weight:700;font-size:1.05rem;text-decoration:none;transition:filter .25s,transform .25s}
+a.partner:hover{filter:brightness(.9);transform:translateY(-3px)}
 a.partner:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 .people .member img,.people .avatar{width:72px;height:72px;margin-bottom:10px}.people .avatar{font-size:1.15rem}
 .gal-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
@@ -314,6 +314,22 @@ a.partner:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 .letter-logo{height:56px;width:auto;display:block}.letter-head h1{font-size:1.5rem;line-height:1.15;color:var(--ink)}.letter-head em{color:var(--teal)}
 .letter{box-shadow:0 14px 40px #0f172a1f}.letter a{color:var(--teal)}
 @media print{.progress{display:none}.band{background:none;border:0}.letter{box-shadow:none}}
+.letter-head{justify-content:space-between}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.step{display:flex;flex-direction:column;gap:10px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.step:last-child{grid-column:1 / -1}
+.step .no{font:500 .8rem var(--mono);letter-spacing:.12em;color:var(--teal)}
+.step h3{font-size:1.15rem}.step ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.6;font-size:.95rem}
+.mform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px;max-width:900px}
+.mform label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:.92rem}
+.mform input[type=text],.mform input[type=email],.mform input[type=tel]{padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
+.mform input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.mform fieldset{grid-column:1 / -1;display:grid;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.mform legend{padding:0 6px;font-weight:500;font-size:.92rem}
+.mform .opts{display:flex;flex-wrap:wrap;gap:8px 20px}.mform .opts label,.mform .chk{flex-direction:row;align-items:center;gap:8px;font-weight:400}
+.mform .full{grid-column:1 / -1}.mform .actions{display:flex;flex-wrap:wrap;gap:10px}.mform .hp{position:absolute;left:-9999px}
+@media(max-width:860px){.steps,.mform{grid-template-columns:1fr}}
+@media print{.mform .actions{display:none}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero>section:first-child>*{animation:up .8s ease both}
 .hero>section:first-child>:nth-child(2){animation-delay:.08s}.hero>section:first-child>:nth-child(3){animation-delay:.16s}
