@@ -268,14 +268,17 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
 
 
   const mf = $("member-form");
-  if (mf) mf.addEventListener("submit", e => {
-    e.preventDefault(); if (mf.website.value) return;
-    const d = new FormData(mf), skills = d.getAll("skills").concat(d.get("other") ? [d.get("other")] : []).join(", ");
-    const body = ["APPLICATION TO THE MATHEMATICAL DATA SCIENCE GROUP", "", "Full name: " + d.get("name"), "Field of study: " + d.get("field"), "Year of study: " + d.get("year"),
-      "Institutional e-mail: " + d.get("email"), "Phone: " + d.get("phone"), "", "Skills: " + skills, "Availability for the weekly sessions: " + d.get("availability"), "",
-      "Attached: my CV, my proof of enrolment and my motivation letter."].join("\n");
-    location.href = "mailto:contactasemds@gmail.com?subject=" + encodeURIComponent("Membership application: " + d.get("name")) + "&body=" + encodeURIComponent(body);
-  });
+  if (mf) {
+    const msg = $("member-msg"), show = t => { msg.hidden = false; msg.textContent = t; msg.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); };
+    mf.elements["_next"].value = location.origin + location.pathname + "?sent=1";   /* FormSubmit brings the visitor back here */
+    if (/[?&]sent=1/.test(location.search)) show("Thank you. Your application has been sent; we will contact you at your institutional e-mail address.");
+    mf.addEventListener("submit", e => {
+      const total = [...mf.querySelectorAll("input[type=file]")].flatMap(i => [...i.files]).reduce((a, f) => a + f.size, 0);
+      if (total > 8 * 1024 * 1024) { e.preventDefault(); show("The files are too large (" + (total / 1048576).toFixed(1) + " MB). The total must stay under 8 MB: compress your documents and try again."); return; }
+      mf.elements["_subject"].value = "Membership application: " + mf.elements["name"].value;
+      mf.elements["Skills"].value = [...mf.querySelectorAll("[data-skill]:checked")].map(c => c.dataset.skill).concat(mf.elements["Other skills"].value ? [mf.elements["Other skills"].value] : []).join(", ");
+    });
+  }
   const f = $("contact-form");
   if (f) f.addEventListener("submit", e => {
     e.preventDefault(); if (f.website.value) return;
