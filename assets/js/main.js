@@ -266,6 +266,16 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
   const so = obs(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
   if (so) links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) so.observe(s); });
 
+
+  const mf = $("member-form");
+  if (mf) mf.addEventListener("submit", e => {
+    e.preventDefault(); if (mf.website.value) return;
+    const d = new FormData(mf), skills = d.getAll("skills").concat(d.get("other") ? [d.get("other")] : []).join(", ");
+    const body = ["APPLICATION TO THE MATHEMATICAL DATA SCIENCE GROUP", "", "Full name: " + d.get("name"), "Field of study: " + d.get("field"), "Year of study: " + d.get("year"),
+      "Institutional e-mail: " + d.get("email"), "Phone: " + d.get("phone"), "", "Skills: " + skills, "Availability for the weekly sessions: " + d.get("availability"), "",
+      "Attached: my CV, my proof of enrolment and my motivation letter."].join("\n");
+    location.href = "mailto:contactasemds@gmail.com?subject=" + encodeURIComponent("Membership application: " + d.get("name")) + "&body=" + encodeURIComponent(body);
+  });
   const f = $("contact-form");
   if (f) f.addEventListener("submit", e => {
     e.preventDefault(); if (f.website.value) return;
