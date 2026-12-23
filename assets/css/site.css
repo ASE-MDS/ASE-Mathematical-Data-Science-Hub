@@ -274,10 +274,13 @@ a.btn.solid:hover,button.btn.solid:hover{background:var(--navy);border-color:var
 .cform input:focus,.cform textarea:focus{outline:2px solid #9ec0ff;outline-offset:1px}
 .cform .hp{position:absolute;left:-9999px}.cform button{justify-self:start}.cform .note{color:#b9c6d6}
 .foot{background:#0b1d3a;color:#b9c6d6;margin-top:0}.foot a{color:#b9c6d6}
-.partners{display:flex;flex-wrap:wrap;gap:14px}
-a.partner{display:inline-block;padding:14px 24px;border:2px solid var(--c);border-radius:12px;background:var(--c);color:var(--t,#fff);font-weight:700;font-size:1.05rem;text-decoration:none;transition:filter .25s,transform .25s}
-a.partner:hover{filter:brightness(.9);transform:translateY(-3px)}
-a.partner:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px}
+a.plogo{display:flex;align-items:center;justify-content:center;min-height:110px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+a.plogo img{max-width:80%;max-height:56px;object-fit:contain;filter:grayscale(1);opacity:.8;transition:filter .3s ease,opacity .3s ease}
+a.plogo:hover,a.plogo:focus-visible{transform:translateY(-4px);box-shadow:0 14px 28px #0f172a1f;border-color:var(--teal)}
+a.plogo:hover img,a.plogo:focus-visible img{filter:none;opacity:1}
+.pname{font-weight:700;font-size:1.05rem;color:var(--ink);text-align:center}
+@media(prefers-reduced-motion:reduce){a.plogo,a.plogo img{transition:none}a.plogo:hover{transform:none}}
 .people .member img,.people .avatar{width:72px;height:72px;margin-bottom:10px}.people .avatar{font-size:1.15rem}
 .gal-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .gal-ctl button{padding:8px 16px;border:1px solid var(--line);border-radius:50px;background:transparent;color:var(--ink);font:500 .88rem var(--sans);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
@@ -332,6 +335,7 @@ a.partner:focus-visible{outline:3px solid var(--c);outline-offset:3px}
 @media print{.mform .actions{display:none}}
 .mform input[type=file]{padding:9px;border:1px dashed var(--line);border-radius:8px;background:#fff;font:inherit;color:var(--ink)}
 .mform .msg{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+.about .mv{display:grid;gap:16px;margin-top:28px}.leader .more{margin-right:18px}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero>section:first-child>*{animation:up .8s ease both}
 .hero>section:first-child>:nth-child(2){animation-delay:.08s}.hero>section:first-child>:nth-child(3){animation-delay:.16s}
