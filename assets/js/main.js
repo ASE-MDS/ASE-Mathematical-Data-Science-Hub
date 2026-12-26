@@ -236,7 +236,7 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
   const obs = (cb, o) => "IntersectionObserver" in window ? new IntersectionObserver(cb, o) : null;
 
   if (!reduce) {
-    const targets = [...document.querySelectorAll(".band .kicker, .band h2, .band .card, .band details, .band .intro, .band .chips, .band .partner, .stat")];
+    const targets = [...document.querySelectorAll(".band .kicker, .band h2, .band .card, .band details, .band .intro, .band .chips, .band .pframe, .stat")];
     const r = obs(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       const el = e.target; r.unobserve(el); el.classList.add("in");
@@ -267,6 +267,12 @@ document.querySelectorAll(".ev time[datetime], .past time[datetime]").forEach(t 
   if (so) links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) so.observe(s); });
 
 
+  const frame = document.querySelector(".pframe");
+  if (frame && !reduce) {
+    const track = frame.querySelector(".ptrack");
+    [...track.children].forEach(a => { const c = a.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.tabIndex = -1; track.appendChild(c); });
+    frame.classList.add("run");
+  }
   const mf = $("member-form");
   if (mf) {
     const msg = $("member-msg"), show = t => { msg.hidden = false; msg.textContent = t; msg.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "center"}); };
